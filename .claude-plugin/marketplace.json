@@ -6,7 +6,7 @@
     {
       "name": "teyru",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Write, build, run and debug Teyru code with the teyru compiler.",
       "author": { "name": "teyru-lang" }
     }

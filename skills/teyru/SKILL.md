@@ -267,6 +267,26 @@ Where it differs from the JDK, verified:
 
 The library source is `lib/*.teyru` in the compiler repository; `teyru emit-java` is the faster oracle for a single construct.
 
+### Library boundaries in 0.6.2
+
+- `ByteBuffer.wrap(bytes, offset, length)` shares the array. Its initial position is `offset`, not zero. Call `clear()` only if you intend to expose the entire array again.
+- `Thread.join(0)` waits for completion. A negative timeout throws `IllegalArgumentException`; a positive timeout can return while the thread is still alive. Check `isAlive()` before reading the result.
+- `Stream.concat` consumes both sources. Close the concatenated stream to run both sources' close handlers. Do not reuse either input.
+- Use `Arrays.equals` rather than comparing hash codes. For floating-point arrays, `NaN` compares equal to `NaN`, but positive and negative zero differ.
+
+```teyru
+import java.nio.ByteBuffer
+
+class Main {
+  public static void main(String[] args) {
+    byte[] bytes = { 1, 2, 3, 4 }
+    ByteBuffer window = ByteBuffer.wrap(bytes, 1, 2)
+    window.put((byte) 9)
+    System.out.println(bytes[1])
+  }
+}
+```
+
 ## Tests
 
 Tests are plain classes with annotated methods, in the same package as the code.
